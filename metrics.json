@@ -1,0 +1,123 @@
+{
+  "setup": {
+    "device": "mps",
+    "tokens": 287644,
+    "window": 1024,
+    "stride": 512,
+    "group": 32
+  },
+  "models": {
+    "gpt2": {
+      "fp32 (reference)": {
+        "perplexity": 25.17,
+        "kv_bytes_per_token": 36864,
+        "seconds": 134.9,
+        "perplexity_increase_pct": 0.0,
+        "memory_vs_fp16": 1.0
+      },
+      "int8 K+V per-token": {
+        "perplexity": 25.174,
+        "kv_bytes_per_token": 19584,
+        "seconds": 159.0,
+        "perplexity_increase_pct": 0.02,
+        "memory_vs_fp16": 0.531
+      },
+      "int4 K+V per-token": {
+        "perplexity": 26.384,
+        "kv_bytes_per_token": 10368,
+        "seconds": 175.9,
+        "perplexity_increase_pct": 4.82,
+        "memory_vs_fp16": 0.281
+      },
+      "int4 K per-channel, V per-token (KIVI)": {
+        "perplexity": 25.258,
+        "kv_bytes_per_token": 10944,
+        "seconds": 209.1,
+        "perplexity_increase_pct": 0.35,
+        "memory_vs_fp16": 0.297
+      },
+      "int4 K only, per-token": {
+        "perplexity": 26.274,
+        "kv_bytes_per_token": null,
+        "seconds": 191.2,
+        "perplexity_increase_pct": 4.39
+      },
+      "int4 V only, per-token": {
+        "perplexity": 25.231,
+        "kv_bytes_per_token": null,
+        "seconds": 182.4,
+        "perplexity_increase_pct": 0.24
+      },
+      "int2 K+V per-token": {
+        "perplexity": 298.258,
+        "kv_bytes_per_token": 5760,
+        "seconds": 189.6,
+        "perplexity_increase_pct": 1084.97,
+        "memory_vs_fp16": 0.156
+      },
+      "int2 K per-channel, V per-token (KIVI)": {
+        "perplexity": 30.283,
+        "kv_bytes_per_token": 6336,
+        "seconds": 233.1,
+        "perplexity_increase_pct": 20.31,
+        "memory_vs_fp16": 0.172
+      }
+    },
+    "gpt2-medium": {
+      "fp32 (reference)": {
+        "perplexity": 18.463,
+        "kv_bytes_per_token": 98304,
+        "seconds": 596.4,
+        "perplexity_increase_pct": 0.0,
+        "memory_vs_fp16": 1.0
+      },
+      "int8 K+V per-token": {
+        "perplexity": 18.464,
+        "kv_bytes_per_token": 52224,
+        "seconds": 1156.1,
+        "perplexity_increase_pct": 0.01,
+        "memory_vs_fp16": 0.531
+      },
+      "int4 K+V per-token": {
+        "perplexity": 18.911,
+        "kv_bytes_per_token": 27648,
+        "seconds": 1146.8,
+        "perplexity_increase_pct": 2.43,
+        "memory_vs_fp16": 0.281
+      },
+      "int4 K per-channel, V per-token (KIVI)": {
+        "perplexity": 18.513,
+        "kv_bytes_per_token": 29184,
+        "seconds": 1298.4,
+        "perplexity_increase_pct": 0.27,
+        "memory_vs_fp16": 0.297
+      },
+      "int4 K only, per-token": {
+        "perplexity": 18.851,
+        "kv_bytes_per_token": null,
+        "seconds": 1106.3,
+        "perplexity_increase_pct": 2.1
+      },
+      "int4 V only, per-token": {
+        "perplexity": 18.503,
+        "kv_bytes_per_token": null,
+        "seconds": 965.3,
+        "perplexity_increase_pct": 0.22
+      },
+      "int2 K+V per-token": {
+        "perplexity": 165.635,
+        "kv_bytes_per_token": 15360,
+        "seconds": 1264.2,
+        "perplexity_increase_pct": 797.12,
+        "memory_vs_fp16": 0.156
+      },
+      "int2 K per-channel, V per-token (KIVI)": {
+        "perplexity": 19.718,
+        "kv_bytes_per_token": 16896,
+        "seconds": 1521.3,
+        "perplexity_increase_pct": 6.8,
+        "memory_vs_fp16": 0.172
+      }
+    }
+  }
+}
