@@ -1,5 +1,7 @@
 # kv-cache-quantization
 
+[![tests](https://github.com/solomonriaz/kv-cache-quantization/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/kv-cache-quantization/actions/workflows/tests.yml)
+
 How far can a transformer's KV cache be compressed before the model gets
 worse? GPT-2 and GPT-2 Medium on WikiText-2, with keys and values
 quantized to 8, 4 and 2 bits, comparing the naive per-token scheme with
