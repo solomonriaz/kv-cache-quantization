@@ -11,6 +11,11 @@ During generation the KV cache grows with every token and often uses
 more memory than the weights, so shrinking it means longer contexts or
 more users per GPU.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="At 2 bits, only per-channel keys keep the model working. full precision 18.5; 4 bits, per token 18.9; 4 bits, per channel 18.5; 2 bits, per token 165.6; 2 bits, per channel 19.7">
+</picture>
+
 ## Method
 
 - `src/quant.py`: asymmetric round-to-nearest quantization with a scale
