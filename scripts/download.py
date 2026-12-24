@@ -14,7 +14,10 @@ def main() -> None:
         print(f"already have {OUT}")
         return
     print(f"downloading {URL}")
-    urllib.request.urlretrieve(URL, OUT)
+    # Download beside OUT and rename, so a broken download is never taken for the data.
+    part = OUT.with_name(OUT.name + ".part")
+    urllib.request.urlretrieve(URL, part)
+    part.replace(OUT)
     print(f"saved {OUT}")
 
 
